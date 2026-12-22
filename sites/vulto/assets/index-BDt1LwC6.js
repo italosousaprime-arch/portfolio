@@ -40,7 +40,7 @@ void main() {
   float r = uReveal * 1.2;
   float a = smoothstep(n, n + 0.035, r);
   float fr = smoothstep(n - 0.09, n - 0.01, r) * (1.0 - a);
-  col = mix(bg, col, a) + vec3(0.25, 0.43, 1.0) * fr * 0.9;
+  col = mix(bg, col, a) + vec3(0.88, 0.15, 0.11) * fr * 0.9;
   col += (hash(px + fract(uTime) * 91.0) - 0.5) * 0.06;
   gl_FragColor = vec4(col, 1.0);
 }
