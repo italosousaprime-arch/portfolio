@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Barbearia Dom Amaro · Demonstração</title>
+  <meta name="description" content="Site de demonstração criado por Ítalo Sousa para uma barbearia fictícia, com agendamento em três passos.">
+  <!-- cartão do link no WhatsApp (endereço completo: trocar quando mudar de domínio) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Barbearia Dom Amaro">
+  <meta property="og:title" content="Barbearia Dom Amaro · Agende seu horário">
+  <meta property="og:description" content="Escolha o corte, o dia e a hora. O pedido vai pronto para o WhatsApp.">
+  <meta property="og:url" content="https://italosousaprime-arch.github.io/portfolio/sites/dom-amaro/">
+  <meta property="og:image" content="https://italosousaprime-arch.github.io/portfolio/sites/dom-amaro/img/capa-link.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <!-- demonstração do portfólio: marca fictícia, fora do Google -->
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#070908">
+  <link rel="icon" href="./icone.png" type="image/png">
+  <!-- a abertura liga antes de tudo; se o JS não subir em 4 s, ela cai e a página aparece normal -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('abertura-on');
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      setTimeout(function () { if (!window.__aberturaViva) { d.classList.remove('abertura-on'); d.classList.add('abertura-fim'); } }, 4000);
+    })();
+  </script>
+  <style>html{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;background:#070908}html:not(.assentou) *,html:not(.assentou) :before,html:not(.assentou) :after{transition:none!important}body{background:#070908;margin:0}.abertura-on body{overflow:hidden}html:not(.js-pronto) .cardapio{margin-top:0!important}.abertura-on .nav,.abertura-on [data-ui],.abertura-on .hero__p{opacity:0}.hero__cabelo{opacity:0;background:#070908 50%/cover no-repeat;position:absolute;inset:0}.abertura-on .hero__cabelo{opacity:1;background-image:url(img/cabelo.webp)}</style>
+  <link rel="preload" href="./img/cabelo.webp" as="image" fetchpriority="high">
+  <script type="module" crossorigin src="./assets/index-DPhPreHB.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Dl2RAKIl.css">
+</head>
+<body>
+  <a class="pular-conteudo" href="#cardapio">Pular para os serviços</a>
+
+  <header class="nav" data-tema="escuro">
+    <a class="nav__logo" href="#topo" aria-label="Barbearia Dom Amaro, voltar ao início"><span class="logo-nome"></span></a>
+    <nav class="nav__links" aria-label="Seções">
+      <a href="#cardapio">Serviços</a><a href="#espelhos">Cortes</a><a href="#casa">A casa</a><a href="#duvidas">Dúvidas</a><a href="#endereco">Onde fica</a>
+    </nav>
+    <button class="botao botao--claro botao--seta nav__cta" type="button" data-agendar>Agendar</button>
+  </header>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <symbol id="seta" viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="mais" viewBox="0 0 16 16"><path d="M8 2.5v11M2.5 8h11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  </defs></svg>
+
+  <main id="topo">
+    <!-- TOPO: a tesoura da logo corta o escuro, o nome vai para os cantos e o personagem fica em pé sobre ele -->
+    <section class="hero" data-cena aria-labelledby="hero-titulo">
+      <div class="hero__fixo">
+        <div class="hero__cabelo" aria-hidden="true"></div>
+        <div class="hero__foco" aria-hidden="true"></div>
+        <svg class="hero__trilha" aria-hidden="true"></svg>
+        <img class="hero__pente" src="./img/ferramentas/tesoura-logo.svg" alt="" aria-hidden="true" decoding="async">
+        <h1 class="hero__nome" id="hero-titulo">
+          <span class="hero__frase" data-ui><span class="hero__frase-leve">Navalha, toalha e prosa.</span><span class="hero__frase-forte">Barbearia</span></span>
+          <span class="hero__p hero__p--1"><span class="sr">Dom</span></span>
+          <span class="hero__p hero__p--2"><span class="sr">Amaro</span></span>
+        </h1>
+        <img class="mascote" src="./mascote.svg" alt="" aria-hidden="true" data-ui>
+        <canvas class="hero__gl" aria-hidden="true"></canvas>
+        <p class="hero__status mono" data-ui><span class="ponto" aria-hidden="true"></span><span data-status>Aberto todos os dias</span></p>
+        <div class="hero__base" data-ui>
+          <p class="hero__texto">Corte, barba e desenho no cabelo, todos os dias. <strong>Escolha o horário aqui e mande o pedido no nosso WhatsApp.</strong></p>
+          <div class="hero__botoes">
+            <button class="botao botao--claro botao--seta" type="button" data-agendar>Agendar horário</button>
+            <a class="botao botao--linha" href="#espelhos">Ver cortes</a>
+          </div>
+        </div>
+        <div class="abertura__ui" aria-hidden="true">
+          <p class="abertura__canto abertura__canto--se mono">De segunda a domingo</p>
+          <button class="abertura__pular mono" type="button" tabindex="-1">Pular →</button>
+          <p class="abertura__canto abertura__canto--ie mono">Corte · barba · desenho</p>
+          <p class="abertura__canto abertura__canto--id mono"><b data-contador>0%</b></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARDÁPIO: a linha acende e a ferramenta do serviço segue o cursor -->
+    <section class="cardapio secao secao--clara" id="cardapio" aria-labelledby="cardapio-titulo">
+      <div class="secao__miolo">
+        <p class="rotulo mono">#0 · Serviços</p>
+        <h2 class="titulo" id="cardapio-titulo" data-titulo><span class="leve">Senta aí.</span> <span class="forte">O que vai ser hoje?</span></h2>
+        <p class="secao__texto">Toque no serviço para escolher o dia e a hora.</p>
+        <ol class="cardapio__lista" data-lista><li class="linha" data-servico="0" data-ferramenta="tesoura"><span class="linha__num">#0</span><span class="linha__nome"><strong>Corte</strong><small>Na tesoura, na máquina ou nos dois</small></span><span class="linha__tempo mono">tesoura</span><span class="linha__preco"></span><button class="pilula" type="button" data-agendar="0">Agendar</button></li><li class="linha" data-servico="1" data-ferramenta="maquina"><span class="linha__num">#1</span><span class="linha__nome"><strong>Degradê</strong><small>Baixo, médio ou alto: você escolhe</small></span><span class="linha__tempo mono">máquina</span><span class="linha__preco"></span><button class="pilula" type="button" data-agendar="1">Agendar</button></li><li class="linha" data-servico="2" data-ferramenta="aparador"><span class="linha__num">#2</span><span class="linha__nome"><strong>Desenho no cabelo</strong><small>Mostre a ideia ou escolha um dos nossos</small></span><span class="linha__tempo mono">aparador</span><span class="linha__preco"></span><button class="pilula" type="button" data-agendar="2">Agendar</button></li><li class="linha" data-servico="3" data-ferramenta="navalha"><span class="linha__num">#3</span><span class="linha__nome"><strong>Barba</strong><small>Aparada, com o contorno marcado</small></span><span class="linha__tempo mono">navalha</span><span class="linha__preco"></span><button class="pilula" type="button" data-agendar="3">Agendar</button></li><li class="linha" data-servico="4" data-ferramenta="pincel"><span class="linha__num">#4</span><span class="linha__nome"><strong>Corte e barba</strong><small>Já sai com tudo feito</small></span><span class="linha__tempo mono">pincel</span><span class="linha__preco"></span><button class="pilula" type="button" data-agendar="4">Agendar</button></li><li class="linha" data-servico="5" data-ferramenta="pente"><span class="linha__num">#5</span><span class="linha__nome"><strong>Infantil</strong><small>Para os pequenos</small></span><span class="linha__tempo mono">pente</span><span class="linha__preco"></span><button class="pilula" type="button" data-agendar="5">Agendar</button></li></ol>
+        <p class="cardapio__pe mono">O valor você confirma no WhatsApp</p>
+      </div>
+      <div class="cardapio__ferramenta" aria-hidden="true"></div>
+    </section>
+
+    <!-- O VARAL: relógio, pomada e borrifador pendurados; a tesoura corta cada fio e a peça cai na prateleira -->
+    <section class="varal secao--clara" id="porque" data-cena aria-labelledby="varal-titulo">
+      <div class="varal__fixo">
+        <canvas class="varal__gl" aria-hidden="true"></canvas>
+        <div class="varal__texto">
+          <p class="rotulo mono">#1 · Todo dia</p>
+          <h2 class="varal__frase" id="varal-titulo"><span class="leve">Só deu tempo no domingo?</span> <span class="forte">A gente está aberto.</span></h2>
+        </div>
+        <ul class="varal__fatos">
+          <li><b>22h</b><span>de segunda a sexta, até essa hora</span></li>
+          <li><b>7 dias</b><span>por semana, com sábado e domingo</span></li>
+          <li><b>3 passos</b><span>para pedir o seu horário</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- OS CORTES: quatro espelhos; o aceso abre, e o botão agenda ele -->
+    <section class="espelhos secao secao--escura" id="espelhos" data-cena aria-labelledby="espelhos-titulo">
+      <div class="espelhos__fixo">
+        <div class="secao__miolo">
+          <p class="rotulo mono">#2 · Feitos aqui</p>
+          <div class="espelhos__cabeca">
+            <h2 class="titulo" id="espelhos-titulo" data-titulo><span class="leve">Escolha o estilo.</span> <span class="forte">A gente faz.</span></h2>
+            <button class="botao botao--claro botao--seta" type="button" data-agendar data-cta-espelho>Quero esse corte</button>
+          </div>
+          <div class="espelhos__fila" role="tablist" aria-label="Cortes"><button class="espelho is-ativo" type="button" role="tab" aria-selected="true" data-servico="0" data-corte="À moda antiga"><span class="espelho__luminaria" aria-hidden="true"><i></i></span><span class="espelho__vidro"><img src="./img/espelho-1.webp" alt="Cadeira antiga de barbearia ao lado da bancada" loading="lazy" decoding="async"></span><span class="espelho__info"><span class="espelho__num">#1</span><span class="espelho__nome">À moda antiga</span><span class="espelho__extra mono">Cadeira de couro, sem pressa</span></span></button><button class="espelho" type="button" role="tab" aria-selected="false" data-servico="0" data-corte="Comprido"><span class="espelho__luminaria" aria-hidden="true"><i></i></span><span class="espelho__vidro"><img src="./img/espelho-2.webp" alt="Cabelo comprido penteado para trás, visto de costas" loading="lazy" decoding="async"></span><span class="espelho__info"><span class="espelho__num">#2</span><span class="espelho__nome">Comprido</span><span class="espelho__extra mono">Penteado para trás</span></span></button><button class="espelho" type="button" role="tab" aria-selected="false" data-servico="3" data-corte="Barba"><span class="espelho__luminaria" aria-hidden="true"><i></i></span><span class="espelho__vidro"><img src="./img/espelho-3.webp" alt="Pote de espuma, pincel e navalhas sobre a toalha" loading="lazy" decoding="async"></span><span class="espelho__info"><span class="espelho__num">#3</span><span class="espelho__nome">Barba</span><span class="espelho__extra mono">Pincel, espuma e navalha</span></span></button><button class="espelho" type="button" role="tab" aria-selected="false" data-servico="0" data-corte="Na tesoura"><span class="espelho__luminaria" aria-hidden="true"><i></i></span><span class="espelho__vidro"><img src="./img/espelho-4.webp" alt="Tesoura e pente vistos de perto" loading="lazy" decoding="async"></span><span class="espelho__info"><span class="espelho__num">#4</span><span class="espelho__nome">Na tesoura</span><span class="espelho__extra mono">Acabamento fio a fio</span></span></button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- A CASA -->
+    <section class="casa secao secao--escura" id="casa" aria-labelledby="casa-titulo">
+      <div class="secao__miolo casa__miolo">
+        <div class="casa__foto"><img src="./img/casa.webp" alt="Cadeira de couro verde em um salão escuro, com espelhos iluminados" loading="lazy" decoding="async"></div>
+        <div>
+          <p class="rotulo mono">#3 · A casa</p>
+          <h2 class="titulo titulo--duas" id="casa-titulo" data-titulo><span class="leve">Aqui o tempo</span> <span class="forte">passa devagar.</span></h2>
+          <p class="secao__texto">Toalha quente, café passado e conversa boa, de segunda a domingo. O relógio fica do lado de fora.</p>
+          <a class="botao botao--linha" href="#cardapio">Ver os serviços</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- AVALIAÇÕES: a nota do Google roda como hodômetro -->
+    <section class="avaliacoes secao secao--clara" id="avaliacoes" aria-labelledby="avaliacoes-titulo">
+      <div class="secao__miolo avaliacoes__miolo">
+        <div>
+          <p class="nota-grande" aria-label="4,9"><span class="odometro">4</span><span class="nota-grande__virgula">,</span><span class="odometro">9</span></p>
+          <p class="avaliacoes__fonte mono"><span>Nota de exemplo</span></p>
+        </div>
+        <div>
+          <p class="rotulo mono">#4 · Quem já sentou</p>
+          <h2 class="titulo" id="avaliacoes-titulo" data-titulo><span class="leve">Quem veio</span> <span class="forte">recomenda.</span></h2>
+          <div class="pilha">
+            <blockquote class="depo"><p>Aqui entram as avaliações de verdade, trazidas do Google da barbearia.</p><footer class="mono">Texto de exemplo</footer></blockquote>
+            <blockquote class="depo"><p>Cada elogio vira uma carta, e quem visita passa uma por uma.</p><footer class="mono">Texto de exemplo</footer></blockquote>
+            <button class="pilha__proximo mono" type="button"><span data-pilha-n>1 / 2</span> · Próxima</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ONDE FICA -->
+    <section class="endereco secao secao--escura" id="endereco" aria-labelledby="endereco-titulo">
+      <div class="secao__miolo endereco__miolo">
+        <div class="endereco__texto">
+          <p class="rotulo mono">#5 · Onde fica</p>
+          <h2 class="titulo titulo--duas" id="endereco-titulo" data-titulo><span class="leve">Na esquina</span> <span class="forte">da praça.</span></h2>
+          <address class="endereco__lugar">Rua do Bigode, 14<br>Endereço de exemplo<br><a href="https://wa.me/" target="_blank" rel="noopener" class="endereco__fone" data-zap>(00) 90000-0000</a></address>
+          <dl class="horario mono">
+            <div data-dias="1-5"><dt>Seg – sex</dt><dd>8h – 22h</dd></div>
+            <div data-dias="6"><dt>Sábado</dt><dd>8h – 20h</dd></div>
+            <div data-dias="0"><dt>Domingo</dt><dd>9h – 18h</dd></div>
+          </dl>
+          <a class="botao botao--claro botao--seta endereco__rota" href="https://wa.me/" target="_blank" rel="noopener" data-zap>Quero um site assim</a>
+        </div>
+        <figure class="mapa">
+          <svg class="mapa__svg" viewBox="0 0 600 520" role="img" aria-label="Mapa ilustrativo com o caminho até a Barbearia Dom Amaro">
+            <g class="mapa__ruas" fill="none" stroke-linecap="round">
+              <path d="M-40 150 L640 -60"/><path d="M-40 380 L640 170"/><path d="M-40 610 L640 400"/>
+              <path d="M60 -40 L380 560"/><path d="M300 -40 L620 560"/><path d="M-120 60 L200 660"/>
+              <path class="fina" d="M-40 265 L640 55"/><path class="fina" d="M-40 495 L640 285"/>
+            </g>
+            <path class="mapa__rota" d="M150 372 L262 337 L335 314 L428 287" fill="none"/>
+            <g class="mapa__metro"><circle cx="150" cy="372" r="11"/><text class="mono" x="132" y="410">Você</text></g>
+            <g class="mapa__nos"><circle class="mapa__pulso" cx="452" cy="280" r="26"/><circle cx="452" cy="280" r="26"/><text class="mono" x="396" y="336">Dom Amaro</text></g>
+          </svg>
+          <figcaption class="mono">Mapa ilustrativo</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- DÚVIDAS -->
+    <section class="duvidas secao secao--escura" id="duvidas" aria-labelledby="duvidas-titulo">
+      <div class="secao__miolo duvidas__miolo">
+        <h2 class="titulo duvidas__titulo" id="duvidas-titulo" data-titulo="desfoque"><span class="leve">Ficou alguma</span> <span class="forte">dúvida?</span></h2>
+        <div class="acordeao">
+          <details><summary>Como eu marco?<svg viewBox="0 0 16 16"><use href="#mais"/></svg></summary><div class="acordeao__corpo"><p>Escolha o serviço, o dia e a hora aqui. No fim, o pedido abre pronto no nosso WhatsApp: é só enviar.</p></div></details>
+          <details><summary>Meu horário já fica garantido?<svg viewBox="0 0 16 16"><use href="#mais"/></svg></summary><div class="acordeao__corpo"><p>Ele vale quando a gente responder confirmando na conversa.</p></div></details>
+          <details><summary>Quanto custa?<svg viewBox="0 0 16 16"><use href="#mais"/></svg></summary><div class="acordeao__corpo"><p>A gente passa o valor no WhatsApp, antes de confirmar o horário.</p></div></details>
+          <details><summary>Posso mandar uma foto do desenho que eu quero?<svg viewBox="0 0 16 16"><use href="#mais"/></svg></summary><div class="acordeao__corpo"><p>Pode, e ajuda. Mande na mesma conversa, junto com o pedido.</p></div></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="fecho secao--escura" id="fecho" aria-labelledby="fecho-titulo">
+      <div class="secao__miolo fecho__linha">
+        <h2 class="fecho__titulo" id="fecho-titulo" data-titulo><span class="leve">O cabelo já pediu.</span> <span class="forte">Marque com a gente.</span></h2>
+        <button class="botao botao--claro botao--seta" type="button" data-agendar>Agendar horário</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="rodape__marca" aria-hidden="true"><img class="mascote" src="./mascote.svg" alt="" loading="lazy"><p class="rodape__nome"></p></div>
+    <div class="rodape__pe">
+      <nav class="rodape__links" aria-label="Rodapé"><a href="#cardapio">Serviços</a><a href="#espelhos">Cortes</a><a href="#casa">A casa</a><a href="#endereco">Onde fica</a><a href="#duvidas">Dúvidas</a></nav>
+      <p class="rodape__nota">Demonstração do portfólio de Ítalo Sousa. Barbearia, endereço, telefone e avaliações são fictícios. Cadeira 3D: <a href="https://sketchfab.com/3d-models/barber-chair-b608436ca02d40c6a914fca72f7b3619" target="_blank" rel="noopener">“Barber Chair”</a>, de sweedboy69 (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>)</p>
+    </div>
+  </footer>
+
+  <div class="agenda" hidden>
+  <div class="agenda__veu" data-fechar></div>
+  <aside class="agenda__gaveta" role="dialog" aria-modal="true" aria-labelledby="agenda-titulo">
+    <header class="agenda__topo">
+      <p class="agenda__passo mono" data-passo-rotulo>Passo 1 de 3</p>
+      <h2 class="agenda__titulo" id="agenda-titulo" data-passo-titulo>Escolha o serviço</h2>
+      <span class="agenda__barra" aria-hidden="true"><i></i></span>
+      <button class="agenda__fechar" type="button" data-fechar aria-label="Fechar o agendamento"><svg viewBox="0 0 16 16"><path d="M8 2.5v11M2.5 8h11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+    </header>
+    <div class="agenda__corpo" data-corpo></div>
+    <footer class="agenda__rodape">
+      <p class="agenda__resumo mono" data-resumo>Nada escolhido ainda</p>
+      <button class="agenda__voltar" type="button" data-voltar>Voltar</button>
+      <button class="botao botao--claro botao--pequeno agenda__seguir" type="button" data-seguir disabled>Continuar</button>
+    </footer>
+  </aside>
+</div>
+</body>
+</html>

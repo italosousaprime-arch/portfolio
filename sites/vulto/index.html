@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Vulto · Demonstração</title>
+  <meta name="robots" content="noindex" />
+  <meta name="description" content="Site de demonstração criado por Ítalo Sousa para um estúdio de tatuagem fictício." />
+  <meta name="theme-color" content="#0a0909" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preload" as="image" href="./img/hero-3072.jpg" imagesrcset="img/hero-1536.jpg 1536w, img/hero-3072.jpg 3072w" imagesizes="100vw" fetchpriority="high" />
+  <script>document.documentElement.classList.add('js');</script>
+  <script type="module" crossorigin src="./assets/index-L-3oqGbJ.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CcEJwMye.css">
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" width="0" height="0">
+    <filter id="limiar" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0.3 0.55 0.15 0 0  0.3 0.55 0.15 0 0  0.3 0.55 0.15 0 0  0 0 0 1 0" result="cinza" />
+      <feTurbulence type="fractalNoise" baseFrequency="0.95" numOctaves="2" seed="7" result="ruido" />
+      <feComposite in="cinza" in2="ruido" operator="arithmetic" k1="0" k2="1.55" k3="0.45" k4="-0.3" result="mix" />
+      <feComponentTransfer in="mix">
+        <feFuncR type="discrete" tableValues="0.035 0.035 0.05 0.25" />
+        <feFuncG type="discrete" tableValues="0.03 0.03 0.1 0.43" />
+        <feFuncB type="discrete" tableValues="0.03 0.03 0.36 1" />
+      </feComponentTransfer>
+    </filter>
+  </svg>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- NAV -->
+  <header class="nav" id="nav">
+    <a class="nav__logo" href="#estudio" aria-label="Vulto, início">vulto</a>
+    <nav class="nav__links caps" aria-label="Seções">
+      <span class="nav__pill" aria-hidden="true"></span>
+      <a href="#estudio" data-nav="estudio">Estúdio</a>
+      <a href="#artistas" data-nav="artistas">Artistas</a>
+      <a href="#trabalhos" data-nav="trabalhos">Trabalhos</a>
+      <a href="#contato" data-nav="contato">Contato</a>
+    </nav>
+    <div class="nav__right">
+      <a class="btn btn--light nav__cta" href="#contato">Agendar</a>
+      <button class="btn btn--outline nav__menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    </div>
+  </header>
+
+  <div class="menu" id="menu" hidden>
+    <nav class="menu__links" aria-label="Menu">
+      <a class="wide" href="#estudio">Estúdio</a>
+      <a class="wide" href="#artistas">Artistas</a>
+      <a class="wide" href="#trabalhos">Trabalhos</a>
+      <a class="wide" href="#contato">Contato</a>
+    </nav>
+    <p class="menu__foot caps">Rua da Agulha, 7 · Sobreloja<br />Só com hora marcada</p>
+  </div>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="estudio">
+      <div class="hero__photo">
+        <img src="./img/hero-3072.jpg" srcset="img/hero-1536.jpg 1536w, img/hero-3072.jpg 3072w" sizes="100vw" width="3072" height="2048" fetchpriority="high" alt="Tatuador sob luz azul, tatuando as costas de um cliente" />
+      </div>
+      <div class="hero__top">
+        <div class="hero__manifesto">
+          <p class="caps" data-print>Casa de tatuagem autoral.<br />Quatro artistas, quatro macas.<br />Só com hora marcada.<br />Cada desenho é feito uma vez.</p>
+          <span class="tick"></span>
+        </div>
+        <div class="hero__styles">
+          <p class="caps" data-print>Realismo<br />Blackwork<br />Fine line<br />Experimental</p>
+          <span class="tick"></span>
+        </div>
+      </div>
+      <h1 class="hero__word word" aria-label="Vulto"><span class="word__inner" aria-hidden="true"><span class="ch">v</span><span class="ch">u</span><span class="ch">l</span><span class="ch">t</span><span class="ch">o</span></span></h1>
+      <div class="hero__thumb" aria-hidden="true">
+        <div class="hero__slides">
+          <figure class="ink" data-slide><img src="./img/trabalhos/w08-odara.jpg" alt="" width="1024" height="683" loading="lazy" decoding="async" /><span class="ink__edge"></span></figure>
+          <figure class="ink" data-slide><img src="./img/trabalhos/w10-caio.jpg" alt="" width="1024" height="1536" loading="lazy" decoding="async" /><span class="ink__edge"></span></figure>
+          <figure class="ink" data-slide><img src="./img/trabalhos/w05-bento.jpg" alt="" width="1024" height="1536" loading="lazy" decoding="async" /><span class="ink__edge"></span></figure>
+          <figure class="ink" data-slide><img src="./img/trabalhos/w03-juno.jpg" alt="" width="1024" height="1536" loading="lazy" decoding="async" /><span class="ink__edge"></span></figure>
+        </div>
+        <div class="hero__bars"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
+      </div>
+      <p class="hero__city caps" data-fade>Endereço de exemplo</p>
+      <p class="hero__addr caps" data-fade>Rua da Agulha, 7 · Sobreloja</p>
+    </section>
+
+    <!-- SESSÃO -->
+    <section class="sessao" id="sessao" aria-labelledby="sessao-title">
+      <div class="sessao__stage">
+        <canvas class="sessao__canvas" aria-hidden="true"></canvas>
+        <img class="sessao__fallback" src="./sessao/final.jpg" alt="Antebraço com um cravo fine line com duas folhas, envolto por uma fita, já curado" loading="lazy" decoding="async" width="1536" height="1024" />
+        <div class="sessao__head">
+          <h2 class="wide" id="sessao-title"><span class="line"><span>Primeiros</span></span><span class="line"><span>passos</span></span></h2>
+          <p class="caps" data-print>Venha conhecer os primeiros<br />passos para sua tattoo.</p>
+          <span class="tick tick--red"></span>
+        </div>
+        <ol class="sessao__steps">
+          <li class="step is-active">
+            <div class="step__head caps"><span><b class="step__num">01</b> · Risco</span><span>00:00</span></div>
+            <div class="step__body"><p>O desenho é seu, feito do zero. Passa pra pele em decalque e ainda dá pra mexer.</p></div>
+          </li>
+          <li class="step">
+            <div class="step__head caps"><span><b class="step__num">02</b> · Traço</span><span>00:35</span></div>
+            <div class="step__body"><p>Agulha de uma ponta só, linha por linha, de baixo pra cima.</p></div>
+          </li>
+          <li class="step">
+            <div class="step__head caps"><span><b class="step__num">03</b> · Sombra</span><span>02:50</span></div>
+            <div class="step__body"><p>Pontilhado em camadas. Pausa de dez minutos a cada hora.</p></div>
+          </li>
+          <li class="step">
+            <div class="step__head caps"><span><b class="step__num">04</b> · Cura</span><span>21 dias</span></div>
+            <div class="step__body"><p>Filme por três dias, pomada por quinze. Retoque grátis até 60 dias.</p></div>
+          </li>
+        </ol>
+        <div class="sessao__clock" aria-hidden="true">
+          <span class="clock__time wide">00:00</span>
+          <span class="clock__unit caps">de sessão</span>
+        </div>
+        <ol class="pager sessao__pager caps" aria-hidden="true">
+          <li class="is-active">01</li><li>02</li><li>03</li><li>04</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ARTISTAS -->
+    <section class="artistas" id="artistas" aria-labelledby="artistas-title">
+      <div class="artistas__stage">
+        <h2 class="sr-only" id="artistas-title">Artistas</h2>
+        <div class="artistas__grid">
+          <div class="pair is-active" data-pair="0">
+            <article class="artist">
+              <div class="artist__photos">
+                <figure class="ink artist__portrait"><img src="./img/artistas/p-odara.jpg" alt="Retrato de Odara, personagem fictício do site" width="1024" height="1536" loading="lazy" decoding="async" /><span class="ink__edge"></span></figure>
+                <figure class="ink artist__work"><img src="./img/trabalhos/w07-odara.jpg" alt="Retrato realista de uma senhora de lenço no antebraço" width="1024" height="1536" loading="lazy" decoding="async" /><span class="ink__edge"></span></figure>
+                <figure class="ink artist__work"><img src="./img/trabalhos/w08-odara.jpg" alt="Onça em realismo preto e cinza na coxa" width="1024" height="683" loading="lazy" decoding="async" /><span class="ink__edge"></span></figure>
+              </div>
+              <div class="artist__head"><h3 class="artist__name"><span>Odara</span></h3><span class="artist__tag caps">Realismo</span></div>
+              <p class="artist__bio" data-print>Retratos de gente e de bicho em preto e cinza.</p>
+              <p class="artist__facts caps" data-print>Agenda aberta (exemplo)</p>
+              <span class="tick"></span>
+              <a class="artist__link caps" href="#trabalhos">Ver trabalhos <span class="arrow">↗</span></a>
+            </article>
+            <span class="pair__rule" aria-hidden="true"></span>
+            <article class="artist">
+              <div class="artist__photos">
+                <figure class="ink artist__portrait"><img src="./img/artistas/p-bento.jpg" alt="Retrato de Bento, personagem fictício do site" width="1024" height="1536" loading="lazy" decoding="async" /><span class="ink__edge"></span></figure>
+                <figure class="ink artist__work"><img src="./img/trabalhos/w05-bento.jpg" alt="Pinceladas e respingos em preto no braço" width="1024" height="1536" loading="lazy" decoding="async" /><span class="ink__edge"></span></figure>
+                <figure class="ink artist__work"><img src="./img/trabalhos/w04-bento.jpg" alt="Faixa de espinhos em preto na panturrilha" width="1024" height="683" loading="lazy" decoding="async" /><span class="ink__edge"></span></figure>
+              </div>
+              <div class="artist__head"><h3 class="artist__name"><span>Bento</span></h3><span class="artist__tag caps">Blackwork</span></div>
+              <p class="artist__bio" data-print>Preto cheio, pincelada larga e muito contraste.</p>
+              <p class="artist__facts caps" data-print>Agenda aberta (exemplo)</p>
+              <span class="tick"></span>
+              <a class="artist__link caps" href="#trabalhos">Ver trabalhos <span class="arrow">↗</span></a>
+            </article>
+          </div>
+          <div class="pair" data-pair="1">
+            <article class="artist">
+              <div class="artist__photos">
+                <figure class="ink artist__portrait"><img src="./img/artistas/p-juno.jpg" alt="Retrato de Juno, personagem fictício do site" width="1024" height="1536" loading="lazy" decoding="async" /><span class="ink__edge"></span></figure>
+                <figure class="ink artist__work"><img src="./img/trabalhos/w02-juno.jpg" alt="Andorinha com ramo em linha fina no pulso" width="1024" height="1536" loading="lazy" decoding="async" /><span class="ink__edge"></span></figure>
+                <figure class="ink artist__work"><img src="./img/trabalhos/w01-juno.jpg" alt="Ramo de orquídeas em linha fina na clavícula" width="1024" height="683" loading="lazy" decoding="async" /><span class="ink__edge"></span></figure>
+              </div>
+              <div class="artist__head"><h3 class="artist__name"><span>Juno</span></h3><span class="artist__tag caps">Fine line</span></div>
+              <p class="artist__bio" data-print>Linhas de uma agulha só, plantas e bichos pequenos.</p>
+              <p class="artist__facts caps" data-print>Agenda aberta (exemplo)</p>
+              <span class="tick"></span>
+              <a class="artist__link caps" href="#trabalhos">Ver trabalhos <span class="arrow">↗</span></a>
+            </article>
+            <span class="pair__rule" aria-hidden="true"></span>
+            <article class="artist">
+              <div class="artist__photos">
+                <figure class="ink artist__portrait"><img src="./img/artistas/p-caio.jpg" alt="Retrato de Caio, personagem fictício do site" width="1024" height="1536" loading="lazy" decoding="async" /><span class="ink__edge"></span></figure>
+                <figure class="ink artist__work is-color"><img src="./img/trabalhos/w10-caio.jpg" alt="Cavalo em traço solto colorido no antebraço" width="1024" height="1536" loading="lazy" decoding="async" /><span class="ink__edge"></span></figure>
+                <figure class="ink artist__work"><img src="./img/trabalhos/w11-caio.jpg" alt="Sol geométrico no braço" width="1024" height="683" loading="lazy" decoding="async" /><span class="ink__edge"></span></figure>
+              </div>
+              <div class="artist__head"><h3 class="artist__name"><span>Caio</span></h3><span class="artist__tag caps">Experimental</span></div>
+              <p class="artist__bio" data-print>Mistura gesto, geometria e cor. Desenha direto na pele.</p>
+              <p class="artist__facts caps" data-print>Agenda aberta (exemplo)</p>
+              <span class="tick"></span>
+              <a class="artist__link caps" href="#trabalhos">Ver trabalhos <span class="arrow">↗</span></a>
+            </article>
+          </div>
+        </div>
+        <ol class="pager artistas__pager caps" aria-hidden="true"><li class="is-active">01</li><li>02</li></ol>
+      </div>
+    </section>
+
+    <!-- GALERIA -->
+    <section class="galeria" id="trabalhos" aria-labelledby="galeria-title">
+      <div class="galeria__stage">
+        <div class="galeria__head">
+          <div class="galeria__title">
+            <h2 class="wide" id="galeria-title"><span class="line"><span>Galeria</span></span></h2>
+            <div class="galeria__sub"><p class="caps" data-print>Tatuagens feitas<br />aqui, na Vulto.</p><span class="tick"></span></div>
+          </div>
+          <div class="galeria__never"><p class="caps" data-print>Nenhuma<br />se repete.</p><span class="tick tick--red"></span></div>
+          <figure class="galeria__rosto" aria-hidden="true">
+            <img src="./img/rosto.jpg" alt="" width="900" height="900" loading="lazy" decoding="async" />
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="0" y1="10" x2="0.6" y2="100" /><line x1="-4" y1="38" x2="56" y2="49" /><line x1="36" y1="98" x2="104" y2="92" /><line x1="64" y1="-2" x2="62" y2="40" /></svg>
+          </figure>
+          <div class="galeria__corpos"><p class="caps">Corpos<br />Histórias<br />Traços<br />Pessoas</p><span class="tick tick--red"></span></div>
+        </div>
+        <button class="galeria__clear btn btn--red caps" type="button" hidden>Só <span data-who>odara</span> ✕</button>
+        <div class="galeria__rail">
+          <div class="galeria__track">
+            <div class="col c1">
+              <figure class="ink work" data-artist="odara" style="--h:74%"><img src="./img/trabalhos/w07-odara.jpg" alt="Retrato realista de uma senhora de lenço no antebraço" width="1024" height="1536" loading="lazy" decoding="async" /><img class="work__red" src="./img/trabalhos/w07-odara.jpg" alt="" aria-hidden="true" width="1024" height="1536" loading="lazy" decoding="async" /><span class="ink__edge"></span><figcaption class="caps">Odara · Realismo</figcaption></figure>
+              <div class="col__note"><span class="tick tick--red"></span><p class="caps">Diferentes traços.<br />Mesmo cuidado.</p></div>
+            </div>
+            <div class="col c2">
+              <figure class="ink work" data-artist="caio" style="--h:36%"><img src="./img/trabalhos/w10-caio.jpg" alt="Cavalo em traço solto colorido no antebraço" width="1024" height="1536" loading="lazy" decoding="async" /><img class="work__red" src="./img/trabalhos/w10-caio.jpg" alt="" aria-hidden="true" width="1024" height="1536" loading="lazy" decoding="async" /><span class="ink__edge"></span><figcaption class="caps">Caio · Experimental</figcaption></figure>
+              <figure class="ink work" data-artist="bento" style="--h:27%"><img src="./img/trabalhos/w04-bento.jpg" alt="Faixa de espinhos em preto na panturrilha" width="1024" height="683" loading="lazy" decoding="async" /><img class="work__red" src="./img/trabalhos/w04-bento.jpg" alt="" aria-hidden="true" width="1024" height="683" loading="lazy" decoding="async" /><span class="ink__edge"></span><figcaption class="caps">Bento · Blackwork</figcaption></figure>
+              <figure class="ink work" data-artist="juno" style="--h:33%"><img src="./img/trabalhos/w01-juno.jpg" alt="Ramo de orquídeas em linha fina na clavícula" width="1024" height="683" loading="lazy" decoding="async" /><img class="work__red" src="./img/trabalhos/w01-juno.jpg" alt="" aria-hidden="true" width="1024" height="683" loading="lazy" decoding="async" /><span class="ink__edge"></span><figcaption class="caps">Juno · Fine line</figcaption></figure>
+            </div>
+            <div class="col c3">
+              <figure class="ink work" data-artist="juno" style="--h:64%"><img src="./img/trabalhos/w03-juno.jpg" alt="Lavandas em linha fina nas costas" width="1024" height="1536" loading="lazy" decoding="async" /><img class="work__red" src="./img/trabalhos/w03-juno.jpg" alt="" aria-hidden="true" width="1024" height="1536" loading="lazy" decoding="async" /><span class="ink__edge"></span><figcaption class="caps">Juno · Fine line</figcaption></figure>
+              <figure class="ink work" data-artist="odara" style="--h:36%"><img src="./img/trabalhos/w08-odara.jpg" alt="Onça em realismo preto e cinza na coxa" width="1024" height="683" loading="lazy" decoding="async" /><img class="work__red" src="./img/trabalhos/w08-odara.jpg" alt="" aria-hidden="true" width="1024" height="683" loading="lazy" decoding="async" /><span class="ink__edge"></span><figcaption class="caps">Odara · Realismo</figcaption></figure>
+            </div>
+            <div class="col c4">
+              <figure class="ink work" data-artist="juno" style="--h:38%"><img src="./img/trabalhos/w02-juno.jpg" alt="Andorinha com ramo em linha fina no pulso" width="1024" height="1536" loading="lazy" decoding="async" /><img class="work__red" src="./img/trabalhos/w02-juno.jpg" alt="" aria-hidden="true" width="1024" height="1536" loading="lazy" decoding="async" /><span class="ink__edge"></span><figcaption class="caps">Juno · Fine line</figcaption></figure>
+              <figure class="ink work" data-artist="caio" style="--h:62%"><img src="./img/trabalhos/w12-caio.jpg" alt="Duas mãos em traço solto nas costelas" width="1024" height="1536" loading="lazy" decoding="async" /><img class="work__red" src="./img/trabalhos/w12-caio.jpg" alt="" aria-hidden="true" width="1024" height="1536" loading="lazy" decoding="async" /><span class="ink__edge"></span><figcaption class="caps">Caio · Experimental</figcaption></figure>
+            </div>
+            <div class="col c5">
+              <figure class="ink work" data-artist="bento" style="--h:100%"><img src="./img/trabalhos/w05-bento.jpg" alt="Pinceladas e respingos em preto no braço" width="1024" height="1536" loading="lazy" decoding="async" /><img class="work__red" src="./img/trabalhos/w05-bento.jpg" alt="" aria-hidden="true" width="1024" height="1536" loading="lazy" decoding="async" /><span class="ink__edge"></span><figcaption class="caps">Bento · Blackwork</figcaption></figure>
+            </div>
+            <div class="col c6">
+              <figure class="ink work" data-artist="odara" style="--h:55%"><img src="./img/trabalhos/w09-odara.jpg" alt="Retrato realista de um cachorro no braço" width="1024" height="1536" loading="lazy" decoding="async" /><img class="work__red" src="./img/trabalhos/w09-odara.jpg" alt="" aria-hidden="true" width="1024" height="1536" loading="lazy" decoding="async" /><span class="ink__edge"></span><figcaption class="caps">Odara · Realismo</figcaption></figure>
+              <figure class="ink work" data-artist="caio" style="--h:45%"><img src="./img/trabalhos/w11-caio.jpg" alt="Sol geométrico no braço" width="1024" height="683" loading="lazy" decoding="async" /><img class="work__red" src="./img/trabalhos/w11-caio.jpg" alt="" aria-hidden="true" width="1024" height="683" loading="lazy" decoding="async" /><span class="ink__edge"></span><figcaption class="caps">Caio · Experimental</figcaption></figure>
+            </div>
+            <div class="col c7">
+              <figure class="ink work" data-artist="bento" style="--h:100%"><img src="./img/trabalhos/w06-bento.jpg" alt="Ornamento de espinhos em preto nas costas" width="1024" height="1536" loading="lazy" decoding="async" /><img class="work__red" src="./img/trabalhos/w06-bento.jpg" alt="" aria-hidden="true" width="1024" height="1536" loading="lazy" decoding="async" /><span class="ink__edge"></span><figcaption class="caps">Bento · Blackwork</figcaption></figure>
+            </div>
+          </div>
+        </div>
+        <aside class="galeria__side" aria-hidden="true">
+          <ol class="pager galeria__pager caps"><li class="is-active">01</li><li>02</li><li>03</li><li>04</li></ol>
+          <div class="galeria__place"><span class="tick tick--red"></span><p class="caps">Estúdio<br />de<br />exemplo</p></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- AGENDAR -->
+    <section class="contato" id="contato" aria-labelledby="contato-title">
+      <h2 class="contato__title word wide" id="contato-title"><span class="word__inner">Agendar</span></h2>
+      <p class="contato__sub caps" data-print>Orçamento em até 48 h,<br />pelo WhatsApp.</p>
+      <div class="contato__grid">
+        <form class="pedido" id="pedido" action="https://wa.me/" method="get" target="_blank">
+          <fieldset class="pedido__step">
+            <legend class="caps"><b>01</b> Com quem</legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="quem" value="odara" checked /><span>Odara</span></label>
+              <label class="chip"><input type="radio" name="quem" value="bento" /><span>Bento</span></label>
+              <label class="chip"><input type="radio" name="quem" value="juno" /><span>Juno</span></label>
+              <label class="chip"><input type="radio" name="quem" value="caio" /><span>Caio</span></label>
+              <label class="chip"><input type="radio" name="quem" value="qualquer" /><span>Tanto faz</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="pedido__step">
+            <legend class="caps"><b>02</b> Onde no corpo</legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="onde" value="antebraco" checked /><span>Antebraço</span></label>
+              <label class="chip"><input type="radio" name="onde" value="braco" /><span>Braço</span></label>
+              <label class="chip"><input type="radio" name="onde" value="costas" /><span>Costas</span></label>
+              <label class="chip"><input type="radio" name="onde" value="costela" /><span>Costela</span></label>
+              <label class="chip"><input type="radio" name="onde" value="perna" /><span>Perna</span></label>
+              <label class="chip"><input type="radio" name="onde" value="pescoco" /><span>Pescoço</span></label>
+              <label class="chip"><input type="radio" name="onde" value="outro" /><span>Outro</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="pedido__step">
+            <legend class="caps"><b>03</b> Tamanho</legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="tamanho" value="p" /><span>Até 5 cm</span></label>
+              <label class="chip"><input type="radio" name="tamanho" value="m" checked /><span>5 a 15 cm</span></label>
+              <label class="chip"><input type="radio" name="tamanho" value="g" /><span>15 a 30 cm</span></label>
+              <label class="chip"><input type="radio" name="tamanho" value="f" /><span>Fechamento</span></label>
+            </div>
+          </fieldset>
+          <div class="pedido__step">
+            <label class="caps pedido__label" for="ideia"><b>04</b> A ideia</label>
+            <textarea id="ideia" name="ideia" rows="2" maxlength="240" placeholder="Conta em duas linhas. Referência você manda depois, no WhatsApp."></textarea>
+          </div>
+          <div class="pedido__out">
+            <p class="caps pedido__arrow">→ Sua mensagem</p>
+            <p class="pedido__msg" aria-live="polite">Oi, Vulto! Quero tatuar com a Odara, no antebraço, de 5 a 15 cm.</p>
+            <input type="hidden" name="text" value="Oi, Vulto! Quero tatuar com a Odara, no antebraço, de 5 a 15 cm." />
+            <button class="btn btn--red" type="submit">Mandar no WhatsApp ↗</button>
+          </div>
+        </form>
+        <div class="contato__side">
+          <dl class="regras caps">
+            <div><dt>Retoque</dt><dd>Até 60 dias (exemplo)</dd></div>
+            <div><dt>Idade</dt><dd>Só maiores de 18, com documento</dd></div>
+            <div><dt>Horário</dt><dd>Só com hora marcada</dd></div>
+            <div><dt>Endereço</dt><dd>Rua da Agulha, 7 · Sobreloja</dd></div>
+          </dl>
+          <figure class="contato__crop" aria-hidden="true">
+            <div class="contato__frame"><img src="./img/hero-1536.jpg" alt="" width="1536" height="1024" loading="lazy" decoding="async" /></div>
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="8" y1="-4" x2="5" y2="104" /><line x1="-4" y1="70" x2="104" y2="78" /></svg>
+            <figcaption class="caps">Maca 2 · terça, 15h</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__cols caps">
+      <p>Casa de tatuagem autoral<br />Endereço de exemplo</p>
+      <p>Rua da Agulha, 7<br />Sobreloja</p>
+      <p><a href="#contato">Quero um site assim ↗</a></p>
+      <p class="footer__copy">Demonstração do portfólio de Ítalo Sousa<br />Estúdio, artistas e endereço são fictícios</p>
+    </div>
+    <p class="footer__word word" aria-hidden="true"><span class="word__inner">vulto</span></p>
+  </footer>
+
+</body>
+</html>
