@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Varanda, pizzaria (site de demonstração)</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Veja a música e o couvert do dia e peça sua mesa pelo WhatsApp. Pizzas, petiscos, drinks e chopp.">
+  <meta name="theme-color" content="#f0e8db">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="preload" href="./img/cel/pizza-margherita.webp" as="image" type="image/webp" fetchpriority="high" media="(max-width: 759px)">
+  <link rel="preload" href="./img/pizza-margherita.webp" as="image" type="image/webp" fetchpriority="high" media="(min-width: 760px)">
+  <link rel="preload" href="./assets/ClashDisplay-Bold-DPMaIpsk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/ClashDisplay-Semibold-DHOpcw9y.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/Gambetta-SemiboldItalic-jz6cG199.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/CabinetGrotesk-Medium-eM6zIJLo.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="module" crossorigin src="./assets/index-CEhQlRZn.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Bb4euAig.css">
+</head>
+<body class="is-loading">
+  <a class="skip" href="#pedido" data-go="pedido" data-focus=".opt__link">Ir para a reserva</a>
+
+  <header class="nav" data-theme="claro">
+    <nav class="nav__links" aria-label="Seções">
+      <a class="lnk" href="#cardapio" data-go="cardapio" data-focus=".plate-hit">Cardápio</a>
+      <a class="lnk" href="#pedido" data-go="pedido" data-focus=".opt__link">Reserva</a>
+      <button class="lnk" type="button" data-pedido>Música e couvert</button>
+    </nav>
+    <p class="nav__hours" data-hora>Terça a domingo</p>
+  </header>
+
+  <main>
+    <!-- O palco: um pin só, do hero ao card de pedido. A pizza atravessa todas as cenas. -->
+    <section class="film" id="topo" aria-label="Varanda: da pizza à mesa">
+      <div class="stage">
+        <div class="stage__bg" aria-hidden="true"></div>
+
+        <!-- camadas de trás: a palavra, os nomes dos sabores e a janela (forno, massa, caixa) -->
+        <h1 class="word" data-rise><span class="word__in">Varanda</span></h1>
+
+        <div class="names" aria-hidden="true">
+          <p class="name" data-rise data-i="0"><span class="name__in">Marguerita</span></p>
+          <p class="name" data-rise data-i="1"><span class="name__in">Calabresa</span></p>
+          <p class="name" data-rise data-i="2"><span class="name__in">Portuguesa</span></p>
+        </div>
+
+        <div class="win" aria-hidden="true">
+          <div class="win__layer win__layer--forno"><picture><source media="(max-width: 759px)" srcset="img/cel/forno.webp"><img fetchpriority="low" src="./img/forno.webp" alt="" width="1600" height="1067" decoding="async"></picture></div>
+          <div class="win__layer win__layer--massa"><picture><source media="(max-width: 759px)" srcset="img/cel/massa.webp"><img fetchpriority="low" src="./img/massa.webp" alt="" width="1600" height="1067" decoding="async"></picture></div>
+          <div class="win__layer win__layer--kraft"></div>
+          <div class="win__layer win__layer--caixa"><picture><source media="(max-width: 759px)" srcset="img/cel/caixa-base.webp"><img fetchpriority="low" src="./img/caixa-base.webp" alt="" width="1200" height="1200" decoding="async"></picture></div>
+          <i class="win__lip"></i>
+        </div>
+
+        <!-- a pizza: inteira, em fatias e no prato giratório do cardápio -->
+        <div class="pz" aria-hidden="true">
+          <i class="pz__shadow"></i>
+          <div class="pz__body">
+            <picture><source media="(max-width: 759px)" srcset="img/cel/pizza-margherita.webp"><img class="pz__whole" src="./img/pizza-margherita.webp" alt="" width="1400" height="1400" decoding="async"></picture>
+            <div class="pz__slices"></div>
+            <div class="pz__cuts"><i></i><i></i><i></i><i></i></div>
+            <i class="pz__fire"></i>
+          </div>
+        </div>
+
+        <div class="platter" aria-hidden="true">
+          <div class="plate"><i class="plate__shadow"></i><picture><source media="(max-width: 759px)" srcset="img/cel/pizza-margherita.webp"><img src="./img/pizza-margherita.webp" alt="" width="1400" height="1400" decoding="async"></picture></div>
+          <div class="plate"><i class="plate__shadow"></i><picture><source media="(max-width: 759px)" srcset="img/cel/pizza-calabresa.webp"><img fetchpriority="low" src="./img/pizza-calabresa.webp" alt="" width="1400" height="1400" decoding="async"></picture></div>
+          <div class="plate"><i class="plate__shadow"></i><picture><source media="(max-width: 759px)" srcset="img/cel/pizza-portuguesa.webp"><img fetchpriority="low" src="./img/pizza-portuguesa.webp" alt="" width="1400" height="1400" decoding="async"></picture></div>
+        </div>
+
+        <!-- camadas da frente: a tampa da caixa e o card de pedido -->
+        <div class="lid" aria-hidden="true">
+          <div class="lid__flap">
+            <div class="lid__face lid__face--out"><span class="stamp">Varanda</span><i class="lid__shade"></i></div>
+            <div class="lid__face lid__face--in"><i class="lid__shade"></i></div>
+          </div>
+        </div>
+
+        <!-- textos de cada cena (entram e saem por marco) -->
+        <div class="loader" aria-hidden="true">
+          <p class="loader__count"><span class="loader__num">0</span>h</p>
+          <p class="loader__cap">a casa abre</p>
+        </div>
+
+        <div class="hero">
+          <p class="hero__left side">Mesa, música<br>e couvert, sabidos<br>antes de sair.</p>
+          <p class="hero__right side">Pizzaria e chopperia<br>com mesa no jardim<br><a class="lnk" href="https://wa.me/5561992412046" target="_blank" rel="noopener">Falar no WhatsApp</a></p>
+          <div class="cta-row"><a class="btn hero__cta" href="#cardapio" data-go="cardapio"><span class="btn__pill">Ver as pizzas</span><span class="btn__dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a></div>
+        </div>
+
+        <div class="corte">
+          <h2 class="corte__title title">Sua mesa,<br>combinada antes.</h2>
+          <p class="corte__text side">Diga o dia, a hora e quantos vão. A casa responde no WhatsApp.</p>
+        </div>
+
+        <section class="menu" id="cardapio" aria-label="Cardápio">
+          <h2 class="sr-only">Cardápio</h2>
+          <button class="plate-hit" type="button" aria-label="Girar o prato para o próximo sabor"></button>
+          <ol class="menu__list">
+            <li class="flavor" data-i="0">
+              <h3 class="sr-only">Marguerita</h3>
+              <p class="flavor__step">Foto ilustrativa</p>
+              <p class="flavor__desc side">Mussarela, tomate e manjericão.</p>
+              <p class="flavor__price"><span>+ bacon</span><small>ou cheddar, se quiser</small></p>
+              <div class="cta-row"><button class="btn flavor__cta" type="button" data-add="Marguerita"><span class="btn__pill">Quero marguerita</span><span class="btn__dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></button></div>
+            </li>
+            <li class="flavor" data-i="1">
+              <h3 class="sr-only">Calabresa</h3>
+              <p class="flavor__step">Foto ilustrativa</p>
+              <p class="flavor__desc side">Mussarela, calabresa, cebola e orégano.</p>
+              <p class="flavor__price"><span>+ bacon</span><small>ou cheddar, se quiser</small></p>
+              <div class="cta-row"><button class="btn flavor__cta" type="button" data-add="Calabresa"><span class="btn__pill">Quero calabresa</span><span class="btn__dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></button></div>
+            </li>
+            <li class="flavor" data-i="2">
+              <h3 class="sr-only">Portuguesa</h3>
+              <p class="flavor__step">Foto ilustrativa</p>
+              <p class="flavor__desc side">Mussarela, presunto, tomate, pimentão, azeitona, cebola, ovo e orégano.</p>
+              <p class="flavor__price"><span>+ bacon</span><small>ou cheddar, se quiser</small></p>
+              <div class="cta-row"><button class="btn flavor__cta" type="button" data-add="Portuguesa"><span class="btn__pill">Quero portuguesa</span><span class="btn__dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></button></div>
+            </li>
+          </ol>
+        </section>
+
+        <section class="forno" id="forno" aria-label="Forno">
+          <h2 class="forno__title title">Sem surpresa<br><em>na conta.</em></h2>
+          <p class="forno__text side">A música e o couvert do dia aparecem antes de você reservar.</p>
+        </section>
+
+        <section class="massa" aria-label="O espaço">
+          <h2 class="massa__num" data-rise><span class="massa__in">Jardim</span></h2>
+          <p class="massa__cap">aberto, com música</p>
+          <p class="massa__glass">Luzes, mesa ao ar livre, drinks, chopp e espaço kids. De terça a domingo.</p>
+        </section>
+
+        <section class="order" id="pedido" aria-label="Reserva">
+          <div class="order__card">
+            <div class="order__head">
+              <span class="stamp order__stamp" aria-hidden="true">Varanda</span>
+              <h2 class="order__title title">Quando<br>você vem?</h2>
+            </div>
+            <ul class="order__opts">
+              <li class="opt">
+                <button class="opt__link" type="button" data-pedido>
+                  <span class="opt__name">Reservar mesa</span>
+                  <span class="opt__desc">Dia, hora e quantas pessoas.</span>
+                  <span class="opt__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+                </button>
+              </li>
+              <li class="opt">
+                <button class="opt__link" type="button" data-pedido>
+                  <span class="opt__name">Couvert</span>
+                  <span class="opt__desc">Veja quanto é no dia escolhido.</span>
+                  <span class="opt__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+                </button>
+              </li>
+              <li class="opt" id="reservas">
+                <a class="opt__link" href="#topo" data-go="topo">
+                  <span class="opt__name">Instagram</span>
+                  <span class="opt__desc">O jardim, os drinks e a música.</span>
+                  <span class="opt__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </section>
+        <i class="stage__dim" aria-hidden="true"></i>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé: o espelho da hero. A palavra cresce atrás dos morros da gravura. -->
+  <footer class="rodape">
+    <div class="rodape__tear" aria-hidden="true"></div>
+    <div class="rodape__top">
+      <p class="rodape__lead title">Vem com<br>mesa certa.</p>
+      <button class="btn rodape__cta" type="button" data-pedido><span class="btn__pill">Reservar mesa</span><span class="btn__dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></button>
+    </div>
+    <div class="rodape__info">
+      <p><span class="rodape__k">Horário</span>Ter a qui, 17h às 23h<br>Sex, 17h à 1h<br>Sáb, 12h à 1h<br>Dom, 12h à meia-noite</p>
+      <p><span class="rodape__k">Endereço</span>Endereço de exemplo</p>
+      <p><span class="rodape__k">Reservas</span><a class="lnk" href="https://wa.me/5561992412046" target="_blank" rel="noopener">Falar no WhatsApp</a></p>
+      <p><span class="rodape__k">Siga</span><a class="lnk" href="#topo" data-go="topo">Instagram</a></p>
+    </div>
+    <div class="rodape__scene">
+      <p class="rodape__word" data-rise aria-hidden="true"><span class="rodape__in">Varanda</span></p>
+      <picture><source media="(max-width: 759px)" srcset="img/cel/gravura.webp"><img class="rodape__land" src="./img/gravura.webp" alt="Gravura vermelha de campos de trigo, pés de tomate e uma casa com forno a lenha" width="2000" height="900" loading="lazy" decoding="async"></picture>
+    </div>
+    <div class="rodape__end">
+      <p>Marca fictícia. Site de demonstração por Ítalo Sousa.</p>
+      <a class="lnk" href="#topo" data-go="topo">Voltar ao topo ↑</a>
+    </div>
+  </footer>
+
+  <!-- A reserva: sai pronta no WhatsApp da casa. -->
+  <dialog class="cmd" aria-labelledby="cmd-t">
+    <form class="cmd__in" novalidate>
+      <header class="cmd__head">
+        <h2 class="cmd__t title" id="cmd-t">Sua mesa</h2>
+        <button class="lnk cmd__x" type="button" data-fecha>Fechar</button>
+      </header>
+      <div class="cmd__corpo">
+        <div class="cmd__col">
+          <fieldset class="r-dias"><legend>Que dia?</legend></fieldset>
+          <div class="promo" role="status">
+            <p class="promo__t"><span></span> <small>exemplo</small></p>
+            <p class="promo__h"></p><p class="promo__m"></p><p class="promo__s"></p>
+          </div>
+          <fieldset class="r-horas"><legend>Que horas vocês chegam?</legend></fieldset>
+          <p class="cmd__erro" id="e-hora" role="alert"></p>
+          <ul class="cmd__itens"><li class="item" data-k="adultos"><p><span class="item__n">Adultos</span><span class="item__d">o couvert conta por adulto</span></p><button class="mm" type="button" data-d="-1" aria-label="Tirar: Adultos">−</button><output>0</output><button class="mm" type="button" data-d="1" aria-label="Pôr mais: Adultos">+</button></li><li class="item" data-k="criancas"><p><span class="item__n">Crianças</span><span class="item__d">a casa tem espaço kids</span></p><button class="mm" type="button" data-d="-1" aria-label="Tirar: Crianças">−</button><output>0</output><button class="mm" type="button" data-d="1" aria-label="Pôr mais: Crianças">+</button></li></ul>
+        </div>
+        <div class="cmd__col">
+          <label class="cp"><span>Seu nome</span><input name="nome" autocomplete="name" aria-describedby="e-nome"><small id="e-nome" role="alert"></small></label>
+          <fieldset><legend>Onde prefere ficar?</legend><label class="esc"><input type="radio" name="lugar" value="Tanto faz" checked><span>Tanto faz</span></label><label class="esc"><input type="radio" name="lugar" value="No jardim"><span>No jardim</span></label><label class="esc"><input type="radio" name="lugar" value="Longe do som"><span>Longe do som</span></label><label class="esc"><input type="radio" name="lugar" value="Perto do espaço kids"><span>Perto do espaço kids</span></label></fieldset>
+          <fieldset><legend>Ocasião</legend><label class="esc"><input type="radio" name="ocasiao" value="Só curtir" checked><span>Só curtir</span></label><label class="esc"><input type="radio" name="ocasiao" value="Aniversário"><span>Aniversário</span></label><label class="esc"><input type="radio" name="ocasiao" value="Outra festa"><span>Outra festa</span></label></fieldset>
+          <fieldset class="r-pizzas"><legend>Já quer escolher a pizza? (opcional)</legend></fieldset>
+          <label class="cp"><span>Observação (opcional)</span><input name="obs"></label>
+        </div>
+      </div>
+      <footer class="cmd__pe">
+        <div class="cmd__soma"><p class="cmd__nota" role="status">A mesa só fica reservada quando a casa responder no WhatsApp.</p></div>
+        <button class="btn" type="submit"><span class="btn__pill">Pedir a mesa no WhatsApp</span><span class="btn__dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></button>
+      </footer>
+    </form>
+  </dialog>
+
+</body>
+</html>
